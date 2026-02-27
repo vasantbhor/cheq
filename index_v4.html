@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheque Printing - Project 10 v4.0</title>
+    <link rel="stylesheet" href="style_v4.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Courier+Prime&family=Khand:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="no-print">
+        <h1>Cheque Printing built by Bhor v4.0</h1>
+    </header>
+
+    <main>
+        <section class="control-panel no-print">
+            <div class="form-group" style="margin-bottom: 1.5rem; padding: 0 5px;">
+                <label for="bankSelect">🏦 Select Bank Template</label>
+                <select id="bankSelect" style="border: 2.5px solid #007bff; font-weight: 600;">
+                    <option value="Default Template">Default Template</option>
+                    <option value="PDCC Bank">PDCC Bank</option>
+                    <option value="Lala Bank">Lala Bank</option>
+                    <option value="Sharad Bank">Sharad Bank</option>
+                    <option value="Rajgurunagar Bank">Rajgurunagar Bank</option>
+                    <option value="Maharashtra Bank">Maharashtra Bank</option>
+                    <option value="IDBI Bank">IDBI Bank</option>
+                    <option value="HDFC Bank">HDFC Bank</option>
+                    <option value="State Bank of India">State Bank of India</option>
+                    <option value="Baroda Bank">Baroda Bank</option>
+                    <option value="RBL Bank">RBL Bank</option>
+                    <option value="IDFC First Bank">IDFC First Bank</option>
+                    <option value="ICICI Bank">ICICI Bank</option>
+                    <option value="Yes Bank (Saving)">Yes Bank (Saving)</option>
+                    <option value="Yes Bank (Current)">Yes Bank (Current)</option>
+                </select>
+            </div>
+
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="basicSettings">📝 Entry</button>
+                <button class="tab-btn" data-tab="designSettings">🎨 Layout</button>
+                <button class="tab-btn" data-tab="backupTab">💾 Backup</button>
+                <div class="marathi-toggle-container"
+                    style="margin-left: auto; display: flex; align-items: center; gap: 8px; padding-right: 10px;">
+                    <label class="toggle-switch small" for="marathiModeToggle">
+                        <input type="checkbox" id="marathiModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: #d63384;">मराठी</span>
+                </div>
+            </div>
+
+            <div id="basicSettings" class="tab-content active">
+                <div class="form-group">
+                    <label for="dateInput">Date (DD/MM/YYYY)</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="dateInput" placeholder="DD/MM/YYYY">
+                        <button id="calendarBtn" title="Open Calendar">📅</button>
+                        <input type="date" id="hiddenDatePicker">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="chequeNoInput">Cheque Number</label>
+                    <input type="text" id="chequeNoInput" placeholder="Enter cheque number">
+                </div>
+                <div class="form-group">
+                    <label for="payeeInput">Payee Name</label>
+                    <input type="text" id="payeeInput" placeholder="Enter recipient name">
+                </div>
+                <div class="form-group">
+                    <label for="amountInput">Amount (Number)</label>
+                    <input type="number" id="amountInput" placeholder="Enter amount (e.g., 5000)">
+                </div>
+                <div class="form-group">
+                    <label>Amount in Words (Auto-generated)</label>
+                    <div id="amountWordsPreview" class="readonly-field">Zero Only</div>
+                </div>
+
+                <button onclick="window.print()" class="print-btn">🖨️ Print Cheque</button>
+
+                <div class="action-buttons-row">
+                    <button onclick="saveEntry()" class="save-btn">💾 Save Entry</button>
+                    <button onclick="resetForm()" class="reset-btn">🧹 Reset</button>
+                </div>
+            </div>
+
+            <div id="designSettings" class="tab-content">
+                <label class="toggle-switch" for="designModeToggle">
+                    <input type="checkbox" id="designModeToggle">
+                    <span class="slider"></span>
+                    <span class="label-text">Enable Design Mode</span>
+                </label>
+                <!-- Size and spacing controls ... -->
+            </div>
+        </section>
+
+        <div class="main-right">
+            <div id="previewTab" class="right-tab-pane active">
+                <div class="preview-scroll-container">
+                    <div class="cheque-container">
+                        <div id="dateOutput" class="cheque-field date-field"></div>
+                        <div id="payeeOutput" class="cheque-field payee-field"></div>
+                        <div id="amountWordsOutput" class="cheque-field amount-words-field"></div>
+                        <div id="amountNumberOutput" class="cheque-field amount-number-field"></div>
+                        <div id="chequeNoOutput" class="cheque-field cheque-no-field no-print"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script_v4.js"></script>
+</body>
+
+</html>

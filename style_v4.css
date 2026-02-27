@@ -1,0 +1,21 @@
+/* Copy of style.css but with v4.0 specific changes if any */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f4f7f6;
+}
+
+.cheque-field {
+    position: absolute;
+    font-family: 'Kokila', serif;
+    font-size: 22px;
+    color: #000;
+}
+
+body.marathi-mode .cheque-field {
+    font-family: 'Kokila', 'Noto Sans Devanagari', 'Khand', sans-serif !important;
+    font-weight: 700 !important;
+}
+
+/* Include full existing CSS here */
+@import url('style.css');
